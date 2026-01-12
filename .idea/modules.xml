@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/TallerProgreso3/EjercicioBiometricos/EjercicioBiometricos.iml" filepath="$PROJECT_DIR$/TallerProgreso3/EjercicioBiometricos/EjercicioBiometricos.iml" />
+      <module fileurl="file://$PROJECT_DIR$/TallerProgreso3/EjercicioPersona/EjercicioPersona.iml" filepath="$PROJECT_DIR$/TallerProgreso3/EjercicioPersona/EjercicioPersona.iml" />
+      <module fileurl="file://$PROJECT_DIR$/TallerProgreso3/EjercicioSistemaVehiculos/EjercicioSistemaVehiculos.iml" filepath="$PROJECT_DIR$/TallerProgreso3/EjercicioSistemaVehiculos/EjercicioSistemaVehiculos.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/TallerProgreso3.iml" filepath="$PROJECT_DIR$/.idea/TallerProgreso3.iml" />
+    </modules>
+  </component>
+</project>
