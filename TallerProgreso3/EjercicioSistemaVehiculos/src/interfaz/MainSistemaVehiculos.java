@@ -1,7 +1,13 @@
 package interfaz;
 
+import exceptions.DatoInvalidoException;
+import exceptions.PropietarioNoExisteException;
+import exceptions.PropietarioYaExisteException;
+import exceptions.VehiculoNoExisteException;
 import negocio.*;
 import util.Util;
+import exceptions.*;
+
 import java.util.*;
 
 public class MainSistemaVehiculos {
@@ -26,19 +32,26 @@ public class MainSistemaVehiculos {
                 System.out.println("Entrada invalida. Ingrese un numero");
                 continue;
             }
+
             switch (opc) {
                 case 1: {
                     //Propietario
                     String nombre, telefono;
 
-                    System.out.print("\nIngrese cedula: ");
-                    cedula = sc.nextLine();
-                    System.out.print("Ingrese su nombre: ");
-                    nombre = sc.nextLine();
-                    System.out.print("Ingrese su telefono: ");
-                    telefono = sc.nextLine();
+                    try {
+                        System.out.print("\nIngrese cedula: ");
+                        cedula = sc.nextLine();
+                        System.out.print("Ingrese su nombre: ");
+                        nombre = sc.nextLine();
+                        System.out.print("Ingrese su telefono: ");
+                        telefono = sc.nextLine();
 
-                    u.agregarPropietario(cedula, nombre, telefono); //si ya existe, Util imprime el mensaje
+                        u.agregarPropietario(cedula, nombre, telefono);
+                        System.out.println("Propietario agregado correctamente!");
+                    } catch (PropietarioYaExisteException e){
+                        System.out.println(e.getMessage());
+                    }
+
                 } break;
 
                 case 2: {
@@ -46,31 +59,30 @@ public class MainSistemaVehiculos {
                     String traccion;
                     String tipo;
 
-                    System.out.print("\nEscriba la cedula del propietario al que le va a asignar un auto: ");
-                    cedula = sc.nextLine();
-                    Propietario p = u.buscarPropietarioOThrow(cedula); //si no existe, Util imprime y retorna null
-
-                    if (p == null) {
-                        break;
-                    }
-
-                    System.out.print("Ingrese marca: ");
-                    marca = sc.nextLine();
-                    System.out.print("Ingrese modelo: ");
-                    modelo = sc.nextLine();
-                    System.out.print("Ingrese el anio: ");
                     try {
+                        System.out.print("\nEscriba la cedula del propietario al que le va a asignar un auto: ");
+                        cedula = sc.nextLine();
+                        Propietario p = u.buscarPropietarioOThrow(cedula);
+
+                        System.out.print("Ingrese marca: ");
+                        marca = sc.nextLine();
+                        System.out.print("Ingrese modelo: ");
+                        modelo = sc.nextLine();
+                        System.out.print("Ingrese el anio: ");
                         anio = Integer.parseInt(sc.nextLine());
+                        System.out.print("Ingrese traccion: ");
+                        traccion = sc.nextLine();
+                        System.out.print("Ingrese tipo: ");
+                        tipo = sc.nextLine();
+
+                        u.agregarAuto(marca, modelo, anio, p, traccion, tipo);
+                        System.out.println("Auto agregado correctamente!");
+                    } catch (PropietarioNoExisteException | DatoInvalidoException e){
+                        System.out.println(e.getMessage());
                     } catch (NumberFormatException e){
                         System.out.println("Entrada invalida. Anio debe ser numerico");
-                        break;
                     }
-                    System.out.print("Ingrese traccion: ");
-                    traccion = sc.nextLine();
-                    System.out.print("Ingrese tipo: ");
-                    tipo = sc.nextLine();
 
-                    u.agregarAuto(marca,modelo,anio,p, traccion, tipo); //si anio invalido, Util imprime el mensaje
                 } break;
 
                 case 3: {
@@ -78,39 +90,33 @@ public class MainSistemaVehiculos {
                     double altura;
                     String arranque;
 
-                    System.out.print("\nEscriba la cedula del propietario al que le va a asignar una moto: ");
-                    cedula = sc.nextLine();
-                    Propietario p = u.buscarPropietarioOThrow(cedula); //si no existe, Util imprime y retorna null
-
-                    if (p == null) {
-                        break;
-                    }
-
-                    System.out.print("Ingrese marca: ");
-                    marca = sc.nextLine();
-                    System.out.print("Ingrese modelo: ");
-                    modelo = sc.nextLine();
-                    System.out.print("Ingrese año: ");
                     try {
+                        System.out.print("\nEscriba la cedula del propietario al que le va a asignar una moto: ");
+                        cedula = sc.nextLine();
+                        Propietario p = u.buscarPropietarioOThrow(cedula);
+
+                        System.out.print("Ingrese marca: ");
+                        marca = sc.nextLine();
+                        System.out.print("Ingrese modelo: ");
+                        modelo = sc.nextLine();
+                        System.out.print("Ingrese año: ");
                         anio = Integer.parseInt(sc.nextLine());
-                    } catch (NumberFormatException e){
-                        System.out.println("Entrada invalida. Anio debe ser numerico");
-                        break;
-                    }
-                    System.out.print("Ingrese altura: ");
-                    try {
+                        System.out.print("Ingrese altura: ");
                         altura = Double.parseDouble(sc.nextLine());
-                    } catch (NumberFormatException e){
-                        System.out.println("Entrada invalida. Altura debe ser numerica");
-                        break;
-                    }
-                    System.out.print("Ingrese arranque: ");
-                    arranque = sc.nextLine();
+                        System.out.print("Ingrese arranque: ");
+                        arranque = sc.nextLine();
 
-                    u.agregarMoto(marca,modelo,anio,p,altura,arranque); //si datos invalidos, Util imprime el mensaje
+                        u.agregarMoto(marca, modelo, anio, p, altura, arranque);
+                        System.out.println("Moto agregada correctamente!");
+                    } catch (PropietarioNoExisteException | DatoInvalidoException e){
+                        System.out.println(e.getMessage());
+                    } catch (NumberFormatException e){
+                        System.out.println("Entrada invalida. Anio/altura deben ser numericos");
+                    }
+
                 } break;
 
-                case 4:{
+                case 4: {
                     System.out.print("\nIngrese la marca de vehiculos que quiere buscar: ");
                     marca = sc.nextLine();
                     List<Vehiculo> lista = u.buscarVehiculoMarca(marca);
@@ -135,32 +141,32 @@ public class MainSistemaVehiculos {
                 } break;
 
                 case 8: {
-                    System.out.print("\nIngrese la marca de moto a buscar: ");
-                    marca = sc.nextLine();
-                    System.out.println(u.listarNombreAnioArranqueMotoXMarca(marca)); //si no hay coincidencias, Util retorna mensaje
+                    try {
+                        System.out.print("\nIngrese la marca de moto a buscar: ");
+                        marca = sc.nextLine();
+                        System.out.println(u.listarNombreAnioArranqueMotoXMarca(marca));
+                    } catch (DatoInvalidoException e){
+                        System.out.println(e.getMessage());
+                    }
                 } break;
 
                 case 9: {
-                    System.out.print("Escriba la cedula: ");
-                    cedula = sc.nextLine();
-                    System.out.print("Marca: ");
-                    marca = sc.nextLine();
-                    System.out.print("Año: ");
                     try {
+                        System.out.print("Escriba la cedula: ");
+                        cedula = sc.nextLine();
+                        System.out.print("Marca: ");
+                        marca = sc.nextLine();
+                        System.out.print("Año: ");
                         anio = Integer.parseInt(sc.nextLine());
+
+                        int valor = u.matricular(cedula, marca, anio);
+                        System.out.println("Valor " + valor + "\nMatriculado");
+                    } catch (VehiculoNoExisteException e){
+                        System.out.println(e.getMessage());
+                        System.out.println("No se pudo matricular.");
                     } catch (NumberFormatException e){
                         System.out.println("Entrada invalida. Anio debe ser numerico");
-                        break;
                     }
-
-                    int valor = u.matricular(cedula,marca,anio); //si no existe, Util imprime y retorna -1
-
-                    if (valor == -1) {
-                        System.out.println("No se pudo matricular.");
-                    } else {
-                        System.out.println("Valor " + valor + "\nMatriculado");
-                    }
-
                 } break;
 
                 case 10: {

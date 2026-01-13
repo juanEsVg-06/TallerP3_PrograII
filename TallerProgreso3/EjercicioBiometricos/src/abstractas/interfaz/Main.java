@@ -1,6 +1,8 @@
 package abstractas.interfaz;
 
 import abstractas.utilitario.Util;
+import abstractas.exceptions.*;
+
 import java.util.*;
 
 public class Main {
@@ -23,7 +25,7 @@ public class Main {
             try {
                 m.menu();
                 opc = Integer.parseInt(sc.nextLine());
-            } catch (NumberFormatException e){
+            } catch (NumberFormatException e) {
                 System.out.println("Entrada invalida. Ingrese un numero");
                 continue;
             }
@@ -31,69 +33,77 @@ public class Main {
             switch (opc) {
                 case 1: {
                     //Ingreso de Empleados
-                    System.out.print("\nIngrese la cedula del empleado: ");
-                    cedula = sc.nextLine();
-                    System.out.print("Ingrese el nombre del empleado: ");
-                    nombre = sc.nextLine();
+                    try {
+                        System.out.print("\nIngrese la cedula del empleado: ");
+                        cedula = sc.nextLine();
+                        System.out.print("Ingrese el nombre del empleado: ");
+                        nombre = sc.nextLine();
 
-                    u.agregarEmpleados(cedula, nombre); //si ya existe, Util imprime el mensaje
+                        u.agregarEmpleados(cedula, nombre);
+                        System.out.println("Empleado agregado correctamente!");
+                    } catch (EmpleadoYaExisteException e) {
+                        System.out.println(e.getMessage());
+                    }
                 } break;
 
                 case 2: {
                     //Token
                     String token;
-
-                    System.out.print("\nIngrese la cedula del empleado: ");
-                    cedula = sc.nextLine();
-                    System.out.print("Ingrese el nivel de seguridad: ");
                     try {
+                        System.out.print("\nIngrese la cedula del empleado: ");
+                        cedula = sc.nextLine();
+                        System.out.print("Ingrese el nivel de seguridad: ");
                         nivelSeguridad = Integer.parseInt(sc.nextLine());
+                        System.out.print("Ingrese el Token: ");
+                        token = sc.nextLine();
+
+                        u.agregarMetodoAuthToken(cedula, nivelSeguridad, token);
+                        System.out.println("Token agregado correctamente!");
                     } catch (NumberFormatException e) {
                         System.out.println("Entrada invalida. Ingrese un numero para el nivel de seguridad");
-                        break;
+                    } catch (EmpleadoNoExisteException e) {
+                        System.out.println(e.getMessage());
                     }
-                    System.out.print("Ingrese el Token: ");
-                    token = sc.nextLine();
-
-                    u.agregarMetodoAuthToken(cedula, nivelSeguridad, token); //si no existe, Util imprime el mensaje
                 } break;
 
                 case 3: {
                     //Reconocimiento Facial
                     String patronRostro;
-
-                    System.out.print("\nIngrese la cedula del empleado: ");
-                    cedula = sc.nextLine();
-                    System.out.print("Ingrese el nivel de seguridad: ");
                     try {
+                        System.out.print("\nIngrese la cedula del empleado: ");
+                        cedula = sc.nextLine();
+                        System.out.print("Ingrese el nivel de seguridad: ");
                         nivelSeguridad = Integer.parseInt(sc.nextLine());
+                        System.out.print("Ingrese el Patron Facial: ");
+                        patronRostro = sc.nextLine();
+
+                        u.agregarMetodoAuthFacial(cedula, nivelSeguridad, patronRostro);
+                        System.out.println("Registro facial agregado correctamente!");
                     } catch (NumberFormatException e) {
                         System.out.println("Entrada invalida. Ingrese un numero para el nivel de seguridad");
-                        break;
+                    } catch (EmpleadoNoExisteException | LimiteRostroException e) {
+                        System.out.println(e.getMessage());
                     }
-                    System.out.print("Ingrese el Patron Facial: ");
-                    patronRostro = sc.nextLine();
-
-                    u.agregarMetodoAuthFacial(cedula, nivelSeguridad, patronRostro); //si no existe o excede limite, Util imprime el mensaje
                 } break;
 
                 case 4: {
                     //Huella Digital
                     String patronHuella;
-
-                    System.out.print("\nIngrese la cedula del empleado: ");
-                    cedula = sc.nextLine();
-                    System.out.print("Ingrese el nivel de seguridad: ");
                     try {
+                        System.out.print("\nIngrese la cedula del empleado: ");
+                        cedula = sc.nextLine();
+                        System.out.print("Ingrese el nivel de seguridad: ");
                         nivelSeguridad = Integer.parseInt(sc.nextLine());
+                        System.out.print("Ingrese el Patron de Huella: ");
+                        patronHuella = sc.nextLine();
+
+                        u.agregarMetodoAuthHuella(cedula, nivelSeguridad, patronHuella);
+                        System.out.println("Huella agregada correctamente!");
                     } catch (NumberFormatException e) {
                         System.out.println("Entrada invalida. Ingrese un numero para el nivel de seguridad");
-                        break;
+                    } catch (EmpleadoNoExisteException e) {
+                        System.out.println(e.getMessage());
                     }
-                    System.out.print("Ingrese el Patron de Huella: ");
-                    patronHuella = sc.nextLine();
-
-                    u.agregarMetodoAuthHuella(cedula, nivelSeguridad, patronHuella); //si no existe, Util imprime el mensaje
                 } break;
 
                 case 5: {
@@ -105,9 +115,8 @@ public class Main {
                     System.out.print("\nIngrese la cedula del empleado: ");
                     cedula = sc.nextLine();
 
-                    //Busqueda y Muestra
                     int p = u.buscarEmpleado(cedula);
-                    if (p != -1){
+                    if (p != -1) {
                         System.out.println(u.getEmpleados().get(p));
                     } else {
                         System.out.println("Empleado NO existe: " + cedula);
@@ -116,59 +125,79 @@ public class Main {
 
                 case 7: {
                     //Total - Metodos Auth Empleados
-                    System.out.print("\nIngrese la cedula del empleado: ");
-                    cedula = sc.nextLine();
-                    System.out.println(u.cantidadAuthTotal(cedula));
+                    try {
+                        System.out.print("\nIngrese la cedula del empleado: ");
+                        cedula = sc.nextLine();
+                        System.out.println(u.cantidadAuthTotal(cedula));
+                    } catch (EmpleadoNoExisteException e) {
+                        System.out.println(e.getMessage());
+                    }
                 } break;
 
                 case 8: {
                     //Total - Metodos Token Empleados
-                    System.out.print("\nIngrese la cedula del empleado: ");
-                    cedula = sc.nextLine();
-                    System.out.println(u.cantidadAuthToken(cedula));
+                    try {
+                        System.out.print("\nIngrese la cedula del empleado: ");
+                        cedula = sc.nextLine();
+                        System.out.println(u.cantidadAuthToken(cedula));
+                    } catch (EmpleadoNoExisteException e) {
+                        System.out.println(e.getMessage());
+                    }
                 } break;
 
                 case 9: {
                     //Total - Metodos Reco. Facial Empleados
-                    System.out.print("\nIngrese la cedula del empleado: ");
-                    cedula = sc.nextLine();
-                    System.out.println(u.cantidadAuthRostro(cedula));
+                    try {
+                        System.out.print("\nIngrese la cedula del empleado: ");
+                        cedula = sc.nextLine();
+                        System.out.println(u.cantidadAuthRostro(cedula));
+                    } catch (EmpleadoNoExisteException e) {
+                        System.out.println(e.getMessage());
+                    }
                 } break;
 
                 case 10: {
                     //Total - Metodos Huella Empleados
-                    System.out.print("\nIngrese la cedula del empleado: ");
-                    cedula = sc.nextLine();
-                    System.out.println(u.cantidadAuthHuella(cedula));
+                    try {
+                        System.out.print("\nIngrese la cedula del empleado: ");
+                        cedula = sc.nextLine();
+                        System.out.println(u.cantidadAuthHuella(cedula));
+                    } catch (EmpleadoNoExisteException e) {
+                        System.out.println(e.getMessage());
+                    }
                 } break;
 
                 case 11: {
                     //Mayor Seguridad
-                    System.out.print("\nIngrese la cedula del empleado: ");
-                    cedula = sc.nextLine();
-                    System.out.print("Ingrese el nivel de seguridad: ");
                     try {
+                        System.out.print("\nIngrese la cedula del empleado: ");
+                        cedula = sc.nextLine();
+                        System.out.print("Ingrese el nivel de seguridad: ");
                         nivelSeguridad = Integer.parseInt(sc.nextLine());
+
+                        System.out.println(u.authMayorSeguridad(cedula, nivelSeguridad));
                     } catch (NumberFormatException e) {
                         System.out.println("Entrada invalida. Ingrese un numero para el nivel de seguridad");
-                        break;
+                    } catch (EmpleadoNoExisteException e) {
+                        System.out.println(e.getMessage());
                     }
-
-                    System.out.println(u.authMayorSeguridad(cedula, nivelSeguridad));
                 } break;
 
                 case 12: {
                     //Autenticar Empleado
                     String dato;
+                    try {
+                        System.out.print("Ingrese el tipo de autenticacion: ");
+                        tipo = sc.nextLine();
+                        System.out.print("Ingrese el dato: ");
+                        dato = sc.nextLine();
+                        System.out.print("\nIngrese la cedula del empleado: ");
+                        cedula = sc.nextLine();
 
-                    System.out.print("Ingrese el tipo de autenticacion: ");
-                    tipo = sc.nextLine();
-                    System.out.print("Ingrese el dato: ");
-                    dato = sc.nextLine();
-                    System.out.print("\nIngrese la cedula del empleado: ");
-                    cedula = sc.nextLine();
-
-                    System.out.println(u.authStr(tipo, dato, cedula));
+                        System.out.println(u.authStr(tipo, dato, cedula));
+                    } catch (EmpleadoNoExisteException e) {
+                        System.out.println(e.getMessage());
+                    }
                 } break;
 
                 case 13: {

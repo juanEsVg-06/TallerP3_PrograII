@@ -1,5 +1,6 @@
 package util;
 
+import exceptions.*;
 import negocio.Automovil;
 import negocio.Motocicleta;
 import negocio.Propietario;
@@ -26,7 +27,7 @@ public class Util {
             propietarios.add(new Propietario(cedula, nombre, telefono));
         }
         else {
-            System.out.println("Propietario YA Existe: " + cedula);
+            throw new PropietarioYaExisteException("Propietario YA Existe: " + cedula);
         }
     }
 
@@ -40,11 +41,11 @@ public class Util {
         return null; //En caso de que no haya encontrado
     }
 
+    //Metodo con manejo de excepcion
     public Propietario buscarPropietarioOThrow (String cedula){
         Propietario p = buscarPropietario(cedula);
         if (p == null){
-            System.out.println("No existe el propietario ingresado, revise nuevamente la cedula: " + cedula);
-            return null;
+            throw new PropietarioNoExisteException("No existe el propietario ingresado, revise nuevamente la cedula: " + cedula);
         } else {
             return p;
         }
@@ -54,14 +55,15 @@ public class Util {
         if (anio > 0){
             vehiculos.add(new Automovil(marca, modelo, anio, duenio, traccion, tipo));
         } else {
-            System.out.println("Dato incorrectamente ingresado: " + anio);
+            throw new DatoInvalidoException("Dato incorrectamente ingresado: " + anio);
         }
     }
+
     public void agregarMoto(String marca, String modelo, int anio, Propietario duenio, double altura, String arranque){
         if (anio > 0 && altura > 0){
             vehiculos.add(new Motocicleta(marca, modelo, anio, duenio, altura, arranque));
         } else {
-            System.out.println("Dato/s incorrectamente ingresado/s: " + anio + " | " + altura);
+            throw new DatoInvalidoException("Dato/s incorrectamente ingresado/s: " + anio + " | " + altura);
         }
     }
 
@@ -74,6 +76,8 @@ public class Util {
         }
         return buscar; //devuelve la lista
     }
+
+    //metodo q muestra de todos los vehiculos (listas)
     public String listarVehiculos(){
         StringBuilder sb = new StringBuilder();
         for (Vehiculo v : vehiculos) {
@@ -82,6 +86,7 @@ public class Util {
         }
         return sb.toString();
     }
+
     public String listarNombreAnioArranqueMotoXMarca(String marca){
         StringBuilder sb = new StringBuilder();
         for (Vehiculo v : vehiculos) {
@@ -96,36 +101,39 @@ public class Util {
             }
         }
         if (sb.isEmpty()){
-            return "No hay coincidencias de: " + "( " + marca + ")";
+            throw new DatoInvalidoException("No hay coincidencias de: " + "( " + marca + ")");
         } else {
             return sb.toString(); //sb es un OBJETO
         }
     }
+
     public String listarAutomoviles(){
         StringBuilder sb = new StringBuilder();
         for (Vehiculo v: vehiculos){
-            if (v instanceof  Automovil){
+            if (v instanceof Automovil){
                 Automovil a = (Automovil) v;
                 sb.append(a);
                 sb.append("\n");
             }
-        } return sb.toString();
+        }
+        return sb.toString();
     }
+
     public String listaPropietarios(){
-        StringBuilder sb =new StringBuilder();
+        StringBuilder sb = new StringBuilder();
         for (Propietario p : propietarios) {
             sb.append(p.toString());
             sb.append("\n");
         }
         return sb.toString();
     }
+
     public int matricular(String cedula, String marca, int anio){
         for (Vehiculo v: vehiculos){
-            if (v.getMarca().equalsIgnoreCase(marca)&& v.getDuenio().getCedula().equals(cedula) && v.getAnio()==anio){
+            if (v.getMarca().equalsIgnoreCase(marca) && v.getDuenio().getCedula().equals(cedula) && v.getAnio() == anio){
                 return v.matricula();
             }
         }
-        System.out.println("Vehiculo NO Encontrado para Matriculacion: " + "( " + marca + " | " + anio + " )");
-        return -1;
+        throw new VehiculoNoExisteException("Vehiculo NO Encontrado para Matriculacion: " + "( " + marca + " | " + anio + " )");
     }
 }

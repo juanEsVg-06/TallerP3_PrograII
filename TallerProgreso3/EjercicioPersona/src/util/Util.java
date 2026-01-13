@@ -1,7 +1,10 @@
 package util;
 
 import persona.*;
-import java.util.*;
+import exceptions.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Util {
     private List<Alumno> alumno;
@@ -33,7 +36,7 @@ public class Util {
         if (a == null){
             alumno.add(new AlumnoPregrado(cedula, nombre, universidad, carrera));
         } else {
-            System.out.println("Ya existe una persona con cédula: " + cedula);
+            throw new PersonaYaExisteException("Ya existe una persona con cédula: " + cedula);
         }
     }
 
@@ -42,7 +45,7 @@ public class Util {
         if (a == null){
             alumno.add(new AlumnoMagister(cedula, nombre, universidad, tesis));
         } else {
-            System.out.println("Ya existe una persona con cédula: " + cedula);
+            throw new PersonaYaExisteException("Ya existe una persona con cédula: " + cedula);
         }
     }
 
@@ -50,12 +53,12 @@ public class Util {
         Persona p = buscarPersonaCedula(cedula);
         if (p == null){
             if (horas <= 0){
-                System.out.println("Horas invalidas: " + horas);
+                throw new DatoInvalidoException("Horas invalidas: " + horas);
             } else {
                 profe.add(new ProfesorHora(cedula, nombre, especialidad, horas));
             }
         } else {
-            System.out.println("Ya existe una persona con cédula: " + cedula);
+            throw new PersonaYaExisteException("Ya existe una persona con cédula: " + cedula);
         }
     }
 

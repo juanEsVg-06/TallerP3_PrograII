@@ -1,7 +1,10 @@
 package abstractas.utilitario;
 
 import abstractas.negocio.*;
-import java.util.*;
+import abstractas.exceptions.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Util {
     private List<Empleado> empleados;
@@ -20,7 +23,7 @@ public class Util {
         if (indice == -1){
             empleados.add(new Empleado(cedula, nombre));
         } else {
-            System.out.println("Empleado YA existe: " + cedula);
+            throw new EmpleadoYaExisteException("Empleado YA existe: " + cedula); //Lanzo el mensaje de Exception
         }
     }
 
@@ -42,7 +45,7 @@ public class Util {
             recibe un objeto de la clase MetodoAutenticacion... aca me creo el objeto del metodo de auth especifico */
             empleados.get(indice).adicionarAuth(new HuellaDigital(nivelSeguridad, patronHuella));
         } else {
-            System.out.println("Empleado NO existe: " + cedula);
+            throw new EmpleadoNoExisteException("Empleado NO existe: " + cedula);
         }
 
     }
@@ -58,10 +61,10 @@ public class Util {
                 empleados.get(indice).adicionarAuth(new ReconocimientoFacial(nivelSeguridad, patronRostro));
                 //Saco el objeto y... valido que si es == 0, solo agrega 1, caso contrario no
             } else {
-                System.out.println("Solo se permite 1 registro facial por empleado");
+                throw new LimiteRostroException("Solo se permite 1 registro facial por empleado");
             }
         } else {
-            System.out.println("Empleado NO existe: " + cedula);
+            throw new EmpleadoNoExisteException("Empleado NO existe: " + cedula);
         }
     }
 
@@ -73,7 +76,7 @@ public class Util {
             recibe un objeto de la clase MetodoAutenticacion... aca me creo el objeto del metodo de auth especifico */
             empleados.get(indice).adicionarAuth(new TokenSeguridad(nivelSeguridad, token));
         } else {
-            System.out.println("Empleado NO existe: " + cedula);
+            throw new EmpleadoNoExisteException("Empleado NO existe: " + cedula);
         }
     }
 
@@ -85,8 +88,7 @@ public class Util {
             recibe un objeto de la clase MetodoAutenticacion... aca me creo el objeto del metodo de auth especifico */
             return empleados.get(indice).cantidadRegistroToken();
         } else {
-            System.out.println("Empleado NO existe: " + cedula);
-            return -1;
+            throw new EmpleadoNoExisteException("Empleado NO existe: " + cedula);
         }
     }
 
@@ -98,8 +100,7 @@ public class Util {
             recibe un objeto de la clase MetodoAutenticacion... aca me creo el objeto del metodo de auth especifico */
             return empleados.get(indice).cantidadRegistroRostro();
         } else {
-            System.out.println("Empleado NO existe: " + cedula);
-            return -1;
+            throw new EmpleadoNoExisteException("Empleado NO existe: " + cedula);
         }
     }
 
@@ -111,8 +112,7 @@ public class Util {
             recibe un objeto de la clase MetodoAutenticacion... aca me creo el objeto del metodo de auth especifico */
             return empleados.get(indice).cantidadRegistroHuella();
         } else {
-            System.out.println("Empleado NO existe: " + cedula);
-            return -1;
+            throw new EmpleadoNoExisteException("Empleado NO existe: " + cedula);
         }
     }
 
@@ -134,8 +134,7 @@ public class Util {
             }
         }
         if (!empleadoEncontrado){
-            System.out.println("Empleado NO existe: " + cedula);
-            return "Empleado NO existe: " + cedula;
+            throw new EmpleadoNoExisteException("Empleado NO existe: " + cedula);
         }
         return sb.toString();
     }
@@ -149,8 +148,7 @@ public class Util {
             recibe un objeto de la clase MetodoAutenticacion... aca me creo el objeto del metodo de auth especifico */
             return empleados.get(indice).seguridadMayorUmbral(nivelSeguridad);
         } else {
-            System.out.println("Empleado NO existe: " + cedula);
-            return "Empleado NO existe: " + cedula;
+            throw new EmpleadoNoExisteException("Empleado NO existe: " + cedula);
         }
     }
 
@@ -165,8 +163,9 @@ public class Util {
                 return ("Auth Denegada");
             }
         } else {
-            System.out.println("Empleado NO existe: " + cedula);
-            return "Empleado NO existe: " + cedula;
+            throw new EmpleadoNoExisteException("Empleado NO existe: " + cedula);
         }
     }
+
+
 }
